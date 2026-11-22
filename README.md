@@ -25,11 +25,11 @@ CI tests against Claude Code 2.1.325.
 
 ## Plugins
 
-| Plugin                                           | What it does                                                                                                                                                                          |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`git-flow`](plugins/git-flow)                   | `/git-flow:land-gh-pr` lands a GitHub PR by rebase after green CI and your confirmation. A `WorktreeCreate` hook bases worktrees on the current HEAD and installs their dependencies. |
-| [`context-kit`](plugins/context-kit)             | A status line for model, git, context, cost and rate limits, and a `PreToolUse` guard that tells sessions and subagents to hand off before their context window fills.                |
-| [`mattpocock-extras`](plugins/mattpocock-extras) | `/mattpocock-extras:auto-wayfinder` drains a wayfinder map with parallel subagents in worktrees. Depends on `context-kit` and `mattpocock-skills`.                                    |
+| Plugin                                           | What it does                                                                                                                                                                                                                                        |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`git-flow`](plugins/git-flow)                   | `/git-flow:land-gh-pr` lands a GitHub PR by rebase after green CI and your confirmation. A `WorktreeCreate` hook bases worktrees on the current HEAD and installs their dependencies. A Bash guard denies commands that would write a merge commit. |
+| [`context-kit`](plugins/context-kit)             | A status line for model, git, context, cost and rate limits, and a `PreToolUse` guard that tells sessions and subagents to hand off before their context window fills.                                                                              |
+| [`mattpocock-extras`](plugins/mattpocock-extras) | `/mattpocock-extras:auto-wayfinder` drains a wayfinder map with parallel subagents in worktrees. Depends on `context-kit` and `mattpocock-skills`.                                                                                                  |
 
 ## Setup a plugin cannot do
 
