@@ -1,0 +1,14 @@
+{
+  "name": "git-flow",
+  "displayName": "Git Flow",
+  "version": "0.1.0",
+  "description": "Land GitHub PRs by rebase, keep history linear, and get worktrees with dependencies installed.",
+  "author": {
+    "name": "tinesoft",
+    "url": "https://github.com/tinesoft"
+  },
+  "homepage": "https://github.com/tinesoft/ai-plugins/tree/main/plugins/git-flow",
+  "repository": "https://github.com/tinesoft/ai-plugins",
+  "license": "MIT",
+  "keywords": ["git", "github", "worktree"]
+}

@@ -1,0 +1,22 @@
+# git-flow
+
+Land GitHub pull requests by rebase, keep history linear, and get worktrees that are ready to use.
+
+## Install
+
+```sh
+claude plugin install git-flow --marketplace tinesoft/ai-plugins@main
+```
+
+## What it ships
+
+| Component                             | What it does                                                                                                                                                                                                                                                                           |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skill `/git-flow:land-gh-pr [number]` | Checks out a PR, reports its state, reviews and CI, waits for green checks, asks you to confirm, rebase-merges it into its base branch, deletes the branch and syncs the base.                                                                                                         |
+| Hook `WorktreeCreate`                 | Replaces Claude Code's own worktree creation: `<repo>/.claude/worktrees/<name>` on branch `worktree-<name>`, based on the checkout's current HEAD (not the default branch), with dependencies installed. The lockfile picks the tool: pnpm, npm, yarn or bun. No lockfile, no install. |
+
+## Setup
+
+- `land-gh-pr` needs the [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`.
+- The `WorktreeCreate` hook needs `node` on the PATH.
+- The hook applies in every project where the plugin is enabled. Enable it per project, not at user level, if you only want it in some repositories.

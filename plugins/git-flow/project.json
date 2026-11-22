@@ -1,0 +1,68 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "git-flow",
+  "projectType": "application",
+  "sourceRoot": "plugins/git-flow",
+  "targets": {
+    "lint": {
+      "metadata": {
+        "description": "Lint the plugin: ESLint on its JavaScript, `bash -n` on its shell scripts."
+      },
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "eslint --no-error-on-unmatched-pattern .",
+          "find . -name '*.sh' -not -path './node_modules/*' -print0 | xargs -0 -n1 bash -n"
+        ],
+        "parallel": false,
+        "cwd": "{projectRoot}"
+      }
+    },
+    "validate": {
+      "metadata": {
+        "description": "Validate the plugin manifest and layout with `claude plugin validate --strict` on the pinned Claude Code."
+      },
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node ../../tools/claude-pinned.mjs plugin validate . --strict",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "test": {
+      "metadata": {
+        "description": "Run the plugin's tests with node:test."
+      },
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --test tests/",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "dev": {
+      "metadata": {
+        "description": "Start Claude Code with this plugin loaded from the repo root, for manual testing."
+      },
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "claude --plugin-dir {projectRoot}",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "install": {
+      "metadata": {
+        "description": "Replace the installed tinesoft-plugins marketplace with this repo and install this plugin from it."
+      },
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "commands": [
+          "claude plugin marketplace remove tinesoft-plugins || true",
+          "claude plugin install git-flow --marketplace ./"
+        ],
+        "parallel": false,
+        "cwd": "{workspaceRoot}"
+      }
+    }
+  }
+}
