@@ -20,13 +20,15 @@ pnpm install
 | `.claude-plugin/marketplace.json` | The `tinesoft-plugins` marketplace, which lists every plugin                                                                                                        |
 | `tools/sync-plugin-version.mjs`   | Copies each plugin's `package.json` version into its `plugin.json`                                                                                                  |
 | `tools/claude-pinned.mjs`         | Runs `claude` on the version CI pins                                                                                                                                |
+| `tools/install-plugins.mjs`       | Replaces the installed `tinesoft-plugins` marketplace with this checkout and installs every plugin from it                                                          |
 | `tools/release/`                  | Nx release hooks                                                                                                                                                    |
 
 ## Development
 
 ```sh
-pnpm nx dev git-flow               # claude --plugin-dir plugins/git-flow
-pnpm nx install git-flow           # install it from this checkout
+pnpm gf:dev                        # claude --plugin-dir plugins/git-flow (ck:dev, mx:dev for the others)
+pnpm gf:install                    # install it from this checkout (ck:install, mx:install)
+pnpm plugins:install               # install every plugin from this checkout
 pnpm check                         # nx affected -t lint typecheck validate test
 pnpm format                        # prettier --write .
 ```
@@ -46,6 +48,7 @@ Targets per plugin: `lint` (ESLint on `.mjs`/`.cjs`, `bash -n` on `.sh`) where i
 2. Give `package.json` and `plugin.json` the same `version` (`0.1.0`), or `pnpm sync:check` fails.
 3. Add the plugin to `plugins` in `.claude-plugin/marketplace.json`.
 4. Add a row to the Plugins table in `README.md`.
+5. Add `<short>:dev` and `<short>:install` scripts to the root `package.json`.
 
 The new Nx project name becomes a valid commit scope, and `nx release` picks up the plugin from `plugins/*`.
 
