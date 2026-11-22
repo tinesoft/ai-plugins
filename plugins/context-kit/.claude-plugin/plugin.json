@@ -1,0 +1,14 @@
+{
+  "name": "context-kit",
+  "displayName": "Context Kit",
+  "version": "0.1.0",
+  "description": "A status line for model, git, context, cost and rate limits, and a guard that tells sessions and subagents to hand off before the context window fills.",
+  "author": {
+    "name": "tinesoft",
+    "url": "https://github.com/tinesoft"
+  },
+  "homepage": "https://github.com/tinesoft/ai-plugins/tree/main/plugins/context-kit",
+  "repository": "https://github.com/tinesoft/ai-plugins",
+  "license": "MIT",
+  "keywords": ["context", "statusline", "handoff"]
+}
