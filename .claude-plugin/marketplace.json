@@ -1,0 +1,35 @@
+{
+  "name": "tinesoft-plugins",
+  "owner": {
+    "name": "tinesoft",
+    "url": "https://github.com/tinesoft"
+  },
+  "description": "Claude Code plugins by tinesoft: git workflow, context tooling and mattpocock-skills extras",
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official"],
+  "plugins": [
+    {
+      "name": "git-flow",
+      "source": "./plugins/git-flow",
+      "description": "Land GitHub PRs by rebase, keep history linear, and get worktrees with dependencies installed.",
+      "category": "productivity",
+      "tags": ["git", "github", "worktrees"]
+    },
+    {
+      "name": "context-kit",
+      "source": "./plugins/context-kit",
+      "description": "A status line for model, git, context, cost and rate limits, and a guard that tells sessions and subagents to hand off before the context window fills.",
+      "category": "productivity",
+      "tags": ["context", "statusline", "subagents"]
+    },
+    {
+      "name": "mattpocock-extras",
+      "source": "./plugins/mattpocock-extras",
+      "description": "Extensions to mattpocock-skills: drain a wayfinder map with parallel subagents in worktrees.",
+      "category": "productivity",
+      "tags": ["workflow", "wayfinder", "subagents"]
+    }
+  ]
+}
