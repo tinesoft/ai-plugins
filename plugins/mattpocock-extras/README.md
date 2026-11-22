@@ -10,9 +10,10 @@ claude plugin install mattpocock-extras --marketplace tinesoft/ai-plugins@main
 
 ## What it ships
 
-| Component                                       | What it does                                                                                                                                                                                            |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Skill `/mattpocock-extras:auto-wayfinder [map]` | Drains a wayfinder map autonomously: one subagent per frontier ticket, in parallel, each in its own worktree, with handoff-and-resume at the context limit. The session that runs it only orchestrates. |
+| Component                                       | What it does                                                                                                                                                                                                                                      |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skill `/mattpocock-extras:auto-wayfinder [map]` | Drains a wayfinder map autonomously: one subagent per frontier ticket, in parallel, each in its own worktree, with handoff-and-resume at the context limit. The session that runs it only orchestrates.                                           |
+| Hook `SessionStart` (`scratch-status.mjs`)      | Adds what is still open in the project's `.scratch/` tracker to the session's context: each spec and ticket that is not finished, grouped by feature or wayfinder map, with its `Status:`. Silent when there is no `.scratch` or nothing is open. |
 
 ## Setup
 

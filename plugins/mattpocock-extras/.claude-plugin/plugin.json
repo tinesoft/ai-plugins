@@ -2,7 +2,7 @@
   "name": "mattpocock-extras",
   "displayName": "Matt Pocock Extras",
   "version": "0.1.0",
-  "description": "Extensions to mattpocock-skills: drain a wayfinder map with parallel subagents in worktrees.",
+  "description": "Extensions to mattpocock-skills: drain a wayfinder map with parallel subagents, see what is open in .scratch at session start, and lint .scratch files as they are written.",
   "author": {
     "name": "tinesoft",
     "url": "https://github.com/tinesoft"
@@ -10,6 +10,6 @@
   "homepage": "https://github.com/tinesoft/ai-plugins/tree/main/plugins/mattpocock-extras",
   "repository": "https://github.com/tinesoft/ai-plugins",
   "license": "MIT",
-  "keywords": ["wayfinder", "mattpocock", "subagents"],
+  "keywords": ["wayfinder", "mattpocock", "subagents", "scratch"],
   "dependencies": ["context-kit", "mattpocock-skills@claude-plugins-official"]
 }

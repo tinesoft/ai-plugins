@@ -4,6 +4,20 @@
   "projectType": "application",
   "sourceRoot": "plugins/mattpocock-extras",
   "targets": {
+    "lint": {
+      "metadata": {
+        "description": "Lint the plugin: ESLint on its JavaScript, `bash -n` on its shell scripts."
+      },
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "eslint --no-error-on-unmatched-pattern .",
+          "find . -name '*.sh' -not -path './node_modules/*' -print0 | xargs -0 -n1 bash -n"
+        ],
+        "parallel": false,
+        "cwd": "{projectRoot}"
+      }
+    },
     "validate": {
       "metadata": {
         "description": "Validate the plugin manifest and layout with `claude plugin validate --strict` on the pinned Claude Code."
@@ -11,6 +25,16 @@
       "executor": "nx:run-commands",
       "options": {
         "command": "node ../../tools/claude-pinned.mjs plugin validate . --strict",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "test": {
+      "metadata": {
+        "description": "Run the plugin's tests with node:test."
+      },
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --test tests/",
         "cwd": "{projectRoot}"
       }
     },

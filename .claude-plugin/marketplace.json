@@ -27,9 +27,9 @@
     {
       "name": "mattpocock-extras",
       "source": "./plugins/mattpocock-extras",
-      "description": "Extensions to mattpocock-skills: drain a wayfinder map with parallel subagents in worktrees.",
+      "description": "Extensions to mattpocock-skills: drain a wayfinder map with parallel subagents, see what is open in .scratch at session start, and lint .scratch files as they are written.",
       "category": "productivity",
-      "tags": ["workflow", "wayfinder", "subagents"]
+      "tags": ["workflow", "wayfinder", "subagents", "scratch"]
     }
   ]
 }
