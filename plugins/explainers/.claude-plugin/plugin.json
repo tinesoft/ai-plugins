@@ -1,0 +1,14 @@
+{
+  "name": "explainers",
+  "displayName": "Explainers",
+  "version": "0.1.0",
+  "description": "Explain a concept, tool or GitHub repo as layered infographic SVGs, optionally animated, with MP4 or GIF export.",
+  "author": {
+    "name": "tinesoft",
+    "url": "https://github.com/tinesoft"
+  },
+  "homepage": "https://github.com/tinesoft/ai-plugins/tree/main/plugins/explainers",
+  "repository": "https://github.com/tinesoft/ai-plugins",
+  "license": "MIT",
+  "keywords": ["infographic", "svg", "explainer", "animation"]
+}

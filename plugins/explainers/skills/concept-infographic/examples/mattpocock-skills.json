@@ -1,0 +1,200 @@
+{
+  "slug": "mattpocock-skills",
+  "eyebrow": "AGENT SKILLS",
+  "sources": ["https://github.com/mattpocock/skills"],
+  "images": [
+    {
+      "layout": "stack",
+      "animate": "sequence",
+      "title": "Skills For Real Engineers",
+      "formula": "Align + Shared language + Feedback + Design + Ship",
+      "subtitle": "mattpocock/skills · small, composable skills that work with any model",
+      "layers": [
+        {
+          "name": "ALIGNMENT",
+          "tagline": "The grilling layer",
+          "tooltip": "Alignment: get grilled before any code. For work too big for one session, /wayfinder maps it as decision tickets first.",
+          "chips": [
+            ["/grill-me", "/grill-with-docs"],
+            ["grilling", "/to-questionnaire"],
+            ["/wayfinder", "/wait-what"]
+          ],
+          "note": ["Fixes:", "misalignment.", "Too big? Map", "decisions first."]
+        },
+        {
+          "name": "SHARED LANGUAGE",
+          "tagline": "The domain layer",
+          "tooltip": "Shared language: a glossary and ADRs so the agent uses one word, not twenty",
+          "chips": [
+            ["GLOSSARY.md", "ADRs"],
+            ["domain-modeling", "Consistent names"],
+            ["Fewer tokens", "1 word, not 20"]
+          ],
+          "note": ["Fixes:", "verbosity.", "Teach the agent", "your jargon."]
+        },
+        {
+          "name": "FEEDBACK",
+          "tagline": "The testing layer",
+          "tooltip": "Feedback: types, browser access and tests in a red-green-refactor loop",
+          "chips": [
+            ["/tdd", "diagnosing-bugs"],
+            ["Static types", "Browser access"]
+          ],
+          "flow": ["Red", "Green", "Refactor", "Repeat"],
+          "flow_colors": ["red", "green", null, null],
+          "note": ["Fixes:", "broken code.", "Small steps,", "fast feedback."]
+        },
+        {
+          "name": "DESIGN",
+          "tagline": "The architecture layer",
+          "tooltip": "Design: deep modules and clean seams, surveyed every few days",
+          "chips": [
+            ["codebase-design", "/improve-arch…"],
+            ["Deep modules", "Clean seams"]
+          ],
+          "flow": ["Survey", "Pick one", "Deepen"],
+          "note": ["Fixes:", "ball of mud.", "Invest in", "design daily."]
+        },
+        {
+          "name": "DELIVERY",
+          "tagline": "The shipping layer",
+          "tooltip": "Delivery: tracer-bullet tickets, then /implement, or /implement-spec for a whole spec on one branch with parallel subagents, closed out by code review",
+          "chips": [
+            ["/to-tickets", "/implement"],
+            ["/implement-spec", "code-review + pr"]
+          ],
+          "flow": ["Spec", "Tickets", "Build + review"],
+          "note": ["Whole spec?", "One branch,", "tickets built", "in parallel."]
+        }
+      ],
+      "left": {
+        "title": ["Get the", "skills"],
+        "icon": "box",
+        "tooltip": "Install once per agent, then run the setup skill once per repo",
+        "bullets": ["Claude Code", "Codex", "Copilot", "Gemini CLI", "npx skills"],
+        "footer": ["Then run once:", "/setup-matt-", "pocock-skills"]
+      },
+      "right": {
+        "title": ["Two skill", "types"],
+        "icon": "circles",
+        "tooltip": "User-invoked skills orchestrate and call model-invoked ones, never each other",
+        "boxes": [
+          { "label": "User-invoked", "sub": "you type /name" },
+          { "label": "Model-invoked", "sub": "agent picks them" }
+        ],
+        "arrows": true,
+        "footer": ["Never user-to-", "user calls."]
+      },
+      "panel_play": { "side": "right" },
+      "strip": [
+        ["Grill", "align first"],
+        ["Glossary", "share language"],
+        ["TDD", "get feedback"],
+        ["Design", "deep modules"],
+        ["Ship", "spec to PR"]
+      ]
+    },
+    {
+      "layout": "workflow",
+      "animate": "sequence",
+      "title": "From Idea To Pull Request",
+      "formula": "Grill + Spec + Tickets + Implement + Retro",
+      "subtitle": "User-invoked skills orchestrate · model-invoked skills hold the discipline",
+      "bars": [
+        {
+          "title": "Run once per repo",
+          "sub": "Picks your issue tracker · triage labels · where docs are saved",
+          "chip": "/setup-matt-pocock-skills",
+          "ramp": "accent",
+          "tooltip": "Run once per repo: picks your issue tracker, triage labels and docs folder"
+        },
+        {
+          "title": "Too big for one session?",
+          "sub": "Map it as decision tickets first, then go to step 1",
+          "chip": "/wayfinder · optional",
+          "ramp": "green",
+          "optional": true,
+          "tooltip": "/wayfinder: maps work too large for one session as decision tickets; calls grilling, domain-modeling, research and prototype; produces decisions, not deliverables"
+        }
+      ],
+      "top_label": ["USER-INVOKED", "you type them · they orchestrate"],
+      "columns": [
+        {
+          "name": "ALIGN",
+          "chips": ["/grill-with-docs"],
+          "desc": ["Get interviewed;", "builds glossary"],
+          "calls": [0],
+          "tooltip": "Get interviewed until every design branch is resolved; builds the glossary as you go"
+        },
+        {
+          "name": "SPEC",
+          "chips": ["/to-spec"],
+          "desc": ["Chat becomes", "an issue spec"],
+          "calls": [1],
+          "tooltip": "Turns the conversation into a spec on your issue tracker"
+        },
+        {
+          "name": "TICKETS",
+          "chips": ["/to-tickets"],
+          "desc": ["Tracer-bullet", "tickets + blocks"],
+          "tooltip": "Breaks the spec into tracer-bullet tickets with blocking edges"
+        },
+        {
+          "name": "BUILD",
+          "chips": ["/implement", "/implement-spec"],
+          "desc": ["or whole spec"],
+          "calls": [3, 4],
+          "tooltip": "/implement builds a spec or tickets with TDD at agreed seams. /implement-spec builds a whole spec on one integration branch with parallel implementer subagents. Both close out with code review."
+        },
+        {
+          "name": "RETRO",
+          "chips": ["/retro"],
+          "desc": ["Improve the", "agent's setup"],
+          "tooltip": "After a session, suggests improvements to the agent's environment"
+        }
+      ],
+      "bottom_label": ["MODEL-INVOKED", "the agent reaches for them"],
+      "models": [
+        {
+          "name": "grilling",
+          "lines": ["Relentless", "interview", "primitive"],
+          "tooltip": "grilling: the reusable interview primitive behind grill-me, grill-with-docs and wayfinder"
+        },
+        {
+          "name": "codebase-design",
+          "lines": ["Deep modules", "behind small", "interfaces"],
+          "tooltip": "codebase-design: deep modules behind small interfaces"
+        },
+        {
+          "name": "diagnosing-bugs",
+          "lines": ["Repro, minimise,", "hypothesise, fix", "on demand"],
+          "on_demand": true,
+          "tooltip": "diagnosing-bugs: reached for on demand when a hard bug appears"
+        },
+        {
+          "name": "tdd",
+          "lines": ["Red, green,", "refactor, one", "slice at a time"],
+          "tooltip": "tdd: red-green-refactor, one vertical slice at a time"
+        },
+        {
+          "name": "code-review",
+          "lines": ["Standards and", "spec, checked", "in parallel"],
+          "tooltip": "code-review: standards and spec fidelity, checked in parallel"
+        }
+      ],
+      "rule": [
+        "a user-invoked skill may call model-invoked skills, never another user-invoked one."
+      ],
+      "kit": {
+        "label": "ALSO IN THE KIT",
+        "items": [
+          ["/teach", "learn over time"],
+          ["/triage", "moves issues"],
+          ["/handoff", "passes the baton"],
+          ["prototype", "tests an idea"],
+          ["/wait-what", "re-explains it"]
+        ]
+      }
+    }
+  ]
+}
