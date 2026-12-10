@@ -1,7 +1,7 @@
 ---
 name: auto-wayfinder
 description: Drain a wayfinder map autonomously — one subagent per frontier ticket, running in parallel in isolated worktrees, with handoff-and-resume at the context limit. This session orchestrates only; it never implements.
-argument-hint: '<map path, effort slug, or nothing to use the only map>'
+argument-hint: '[map path or effort slug]'
 disable-model-invocation: true
 ---
 
