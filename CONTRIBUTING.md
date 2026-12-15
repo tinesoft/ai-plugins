@@ -26,8 +26,8 @@ pnpm install
 ## Development
 
 ```sh
-pnpm gf:dev                        # claude --plugin-dir plugins/git-flow (ck:dev, mx:dev for the others)
-pnpm gf:install                    # install it from this checkout (ck:install, mx:install)
+pnpm gf:dev                        # claude --plugin-dir plugins/git-flow (ck:dev, mx:dev, dr:dev for the others)
+pnpm gf:install                    # install it from this checkout (ck:install, mx:install, dr:install)
 pnpm plugins:install               # install every plugin from this checkout
 pnpm check                         # nx affected -t lint typecheck validate test
 pnpm format                        # prettier --write .

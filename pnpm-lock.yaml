@@ -145,6 +145,8 @@ importers:
 
   plugins/context-kit: {}
 
+  plugins/devrel: {}
+
   plugins/git-flow: {}
 
   plugins/mattpocock-extras: {}

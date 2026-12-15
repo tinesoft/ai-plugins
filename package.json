@@ -18,9 +18,11 @@
     "gf:dev": "nx dev git-flow",
     "ck:dev": "nx dev context-kit",
     "mx:dev": "nx dev mattpocock-extras",
+    "dr:dev": "nx dev devrel",
     "gf:install": "nx install git-flow",
     "ck:install": "nx install context-kit",
     "mx:install": "nx install mattpocock-extras",
+    "dr:install": "nx install devrel",
     "plugins:install": "node tools/install-plugins.mjs"
   },
   "devDependencies": {
