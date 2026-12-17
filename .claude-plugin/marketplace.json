@@ -34,9 +34,9 @@
     {
       "name": "devrel",
       "source": "./plugins/devrel",
-      "description": "Announce your projects: draft a LinkedIn post for a release in the style of a post you like, with every claim checked against the repo.",
+      "description": "Announce your projects: draft a LinkedIn post or an X thread for a release in the style of a post you like, with every claim checked against the repo.",
       "category": "productivity",
-      "tags": ["devrel", "linkedin", "announcement"]
+      "tags": ["devrel", "linkedin", "x", "announcement"]
     }
   ]
 }
