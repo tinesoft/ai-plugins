@@ -34,7 +34,7 @@
       },
       "executor": "nx:run-commands",
       "options": {
-        "command": "node --test tests/",
+        "command": "node --test",
         "cwd": "{projectRoot}"
       }
     },

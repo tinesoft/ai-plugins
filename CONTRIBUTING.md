@@ -33,7 +33,7 @@ pnpm check                         # nx affected -t lint typecheck validate test
 pnpm format                        # prettier --write .
 ```
 
-Targets per plugin: `lint` (ESLint on `.mjs`/`.cjs`, `bash -n` on `.sh`) where it has code, `validate` (`claude plugin validate . --strict`), `test` (`node --test tests/`) where it has tests, `dev` and `install`.
+Targets per plugin: `lint` (ESLint on `.mjs`/`.cjs`, `bash -n` on `.sh`) where it has code, `validate` (`claude plugin validate . --strict`), `test` (`node --test`, which finds the `*.test.mjs` files) where it has tests, `dev` and `install`.
 
 ## Writing plugins
 
