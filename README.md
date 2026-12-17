@@ -30,7 +30,7 @@ CI tests against Claude Code 2.1.325.
 | [`git-flow`](plugins/git-flow)                   | `/git-flow:land-gh-pr` lands a GitHub PR by rebase after green CI and your confirmation. A `WorktreeCreate` hook bases worktrees on the current HEAD and installs their dependencies. A Bash guard denies commands that would write a merge commit.      |
 | [`context-kit`](plugins/context-kit)             | A status line for model, git, context, cost and rate limits, and a `PreToolUse` guard that tells sessions and subagents to hand off before their context window fills.                                                                                   |
 | [`mattpocock-extras`](plugins/mattpocock-extras) | `/mattpocock-extras:auto-wayfinder` drains a wayfinder map with parallel subagents in worktrees. Hooks list what is open in `.scratch` at session start and lint `.scratch` files as they are written. Depends on `context-kit` and `mattpocock-skills`. |
-| [`devrel`](plugins/devrel)                       | `/devrel:post-to-linkedin` drafts a LinkedIn post announcing a project or release, in the style of a reference post, with every claim checked against the repo.                                                                                          |
+| [`devrel`](plugins/devrel)                       | `/devrel:post-to-linkedin` and `/devrel:post-to-x` draft a LinkedIn post or an X thread announcing a project or release, in the style of a reference post, with every claim checked against the repo.                                                    |
 
 ## Setup a plugin cannot do
 
