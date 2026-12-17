@@ -4,7 +4,7 @@
     "name": "tinesoft",
     "url": "https://github.com/tinesoft"
   },
-  "description": "Claude Code plugins by tinesoft: git workflow, context tooling and mattpocock-skills extras",
+  "description": "Claude Code plugins by tinesoft: git workflow, context tooling, mattpocock-skills extras and project announcements",
   "metadata": {
     "pluginRoot": "./plugins"
   },
@@ -30,6 +30,13 @@
       "description": "Extensions to mattpocock-skills: drain a wayfinder map with parallel subagents, see what is open in .scratch at session start, and lint .scratch files as they are written.",
       "category": "productivity",
       "tags": ["workflow", "wayfinder", "subagents", "scratch"]
+    },
+    {
+      "name": "devrel",
+      "source": "./plugins/devrel",
+      "description": "Announce your projects: draft a LinkedIn post or an X thread for a release in the style of a post you like, with every claim checked against the repo.",
+      "category": "productivity",
+      "tags": ["devrel", "linkedin", "x", "announcement"]
     }
   ]
 }

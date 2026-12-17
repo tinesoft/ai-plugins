@@ -1,0 +1,14 @@
+{
+  "name": "devrel",
+  "displayName": "DevRel",
+  "version": "0.1.0",
+  "description": "Announce your projects: draft a LinkedIn post or an X thread for a release in the style of a post you like, with every claim checked against the repo.",
+  "author": {
+    "name": "tinesoft",
+    "url": "https://github.com/tinesoft"
+  },
+  "homepage": "https://github.com/tinesoft/ai-plugins/tree/main/plugins/devrel",
+  "repository": "https://github.com/tinesoft/ai-plugins",
+  "license": "MIT",
+  "keywords": ["devrel", "linkedin", "x", "twitter", "announcement", "release"]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "devrel",
+  "projectType": "application",
+  "sourceRoot": "plugins/devrel",
+  "targets": {
+    "validate": {
+      "metadata": {
+        "description": "Validate the plugin manifest and layout with `claude plugin validate --strict` on the pinned Claude Code."
+      },
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node ../../tools/claude-pinned.mjs plugin validate . --strict",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "dev": {
+      "metadata": {
+        "description": "Start Claude Code with this plugin loaded from the repo root, for manual testing."
+      },
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "claude --plugin-dir {projectRoot}",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "install": {
+      "metadata": {
+        "description": "Replace the installed tinesoft-plugins marketplace with this repo and install this plugin from it."
+      },
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "commands": [
+          "claude plugin marketplace remove tinesoft-plugins || true",
+          "claude plugin install devrel --marketplace ./"
+        ],
+        "parallel": false,
+        "cwd": "{workspaceRoot}"
+      }
+    }
+  }
+}
