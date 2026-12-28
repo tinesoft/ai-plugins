@@ -5,8 +5,25 @@ Skills that explain a concept, a tool or a repository visually.
 ## Install
 
 ```sh
+# Claude Code
 claude plugin install explainers --marketplace tinesoft/ai-plugins@main
+
+# GitHub Copilot CLI
+copilot plugin marketplace add tinesoft/ai-plugins#main
+copilot plugin install explainers@tinesoft-plugins
+
+# OpenAI Codex CLI
+codex plugin marketplace add tinesoft/ai-plugins --ref main
+codex plugin add explainers@tinesoft-plugins
 ```
+
+More in the root README's [Install](../../README.md#install).
+
+## Supported hosts
+
+| Claude Code | GitHub Copilot CLI | OpenAI Codex CLI |
+| ----------- | ------------------ | ---------------- |
+| ✅          | ✅                 | ✅               |
 
 ## What it ships
 
