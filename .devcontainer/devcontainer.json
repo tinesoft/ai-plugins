@@ -22,11 +22,15 @@
       "installOhMyZsh": false,
       "upgradePackages": false
     },
-    "ghcr.io/devcontainers/features/github-cli:1": {}
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+
+    "ghcr.io/devcontainers/features/copilot-cli:1": {}
   },
   "mounts": [
     "source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
-    "source=claude-tko-config,target=/home/node/.claude,type=volume"
+    "source=claude-tko-config,target=/home/node/.claude,type=volume",
+    "source=copilot-tko-config,target=/home/node/.copilot,type=volume",
+    "source=codex-tko-config,target=/home/node/.codex,type=volume"
   ],
 
   // Use 'forwardPorts' to make a list of ports inside the container available locally.

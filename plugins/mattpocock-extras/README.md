@@ -5,8 +5,17 @@ Extensions to [Matt Pocock's skills](https://github.com/mattpocock/skills) (`mat
 ## Install
 
 ```sh
+# Claude Code
 claude plugin install mattpocock-extras --marketplace tinesoft/ai-plugins@main
 ```
+
+More in the root README's [Install](../../README.md#install).
+
+## Supported hosts
+
+| Claude Code | GitHub Copilot CLI                                                                        | OpenAI Codex CLI                                                                          |
+| ----------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| ✅          | ❌ depends on context-kit and `mattpocock-skills`, and on parallel subagents in worktrees | ❌ depends on context-kit and `mattpocock-skills`, and on parallel subagents in worktrees |
 
 ## What it ships
 

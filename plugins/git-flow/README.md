@@ -5,8 +5,25 @@ Land GitHub pull requests by rebase, keep history linear, and get worktrees that
 ## Install
 
 ```sh
+# Claude Code
 claude plugin install git-flow --marketplace tinesoft/ai-plugins@main
+
+# GitHub Copilot CLI
+copilot plugin marketplace add tinesoft/ai-plugins#main
+copilot plugin install git-flow@tinesoft-plugins
+
+# OpenAI Codex CLI
+codex plugin marketplace add tinesoft/ai-plugins --ref main
+codex plugin add git-flow@tinesoft-plugins
 ```
+
+More in the root README's [Install](../../README.md#install).
+
+## Supported hosts
+
+| Claude Code | GitHub Copilot CLI                          | OpenAI Codex CLI                                                           |
+| ----------- | ------------------------------------------- | -------------------------------------------------------------------------- |
+| ✅          | ✅ (the `WorktreeCreate` hook does nothing) | ✅ (approve the hooks in `/hooks`; the `WorktreeCreate` hook does nothing) |
 
 ## What it ships
 

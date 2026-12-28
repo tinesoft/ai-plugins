@@ -5,8 +5,17 @@ A status line that shows model, git, context, cost and rate limits, and a guard 
 ## Install
 
 ```sh
+# Claude Code
 claude plugin install context-kit --marketplace tinesoft/ai-plugins@main
 ```
+
+More in the root README's [Install](../../README.md#install).
+
+## Supported hosts
+
+| Claude Code | GitHub Copilot CLI                                         | OpenAI Codex CLI                                           |
+| ----------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| ✅          | ❌ needs the Claude Code status line and transcript layout | ❌ needs the Claude Code status line and transcript layout |
 
 ## What it ships
 
