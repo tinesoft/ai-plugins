@@ -14,6 +14,8 @@ permissions:
 
 env:
   CLAUDE_CODE_VERSION: 2.1.325
+  COPILOT_CLI_VERSION: 1.0.129
+  CODEX_CLI_VERSION: 0.180.0
 
 jobs:
   check:
@@ -37,6 +39,11 @@ jobs:
       - run: claude plugin validate . --strict
 
       - run: node tools/sync-plugin-version.mjs --check
+
+      - run: node tools/sync-hosts.mjs --check
+
+      - name: Install on Copilot CLI and Codex CLI
+        run: node tools/hosts-smoke.mjs
 
       - name: Check history is linear
         env:
