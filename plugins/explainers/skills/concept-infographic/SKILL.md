@@ -14,7 +14,7 @@ The style comes from the "Agent Development Kit" reference image. The animation 
 
 ## Bundled files
 
-Paths below are relative to this skill's folder, `${CLAUDE_PLUGIN_ROOT}/skills/concept-infographic`. Call it `$SKILL`.
+Paths below are relative to this skill's folder, the one holding this SKILL.md (in Claude Code, `${CLAUDE_PLUGIN_ROOT}/skills/concept-infographic`). Call it `$SKILL`.
 
 | File                              | Use                                                                        |
 | --------------------------------- | -------------------------------------------------------------------------- |
@@ -49,25 +49,25 @@ Each topic lives in `.infographic/<slug>/` under the current working directory, 
 - **`<slug>-N.gif` and `<slug>-N.mp4`:** exports
 - **`<slug>-N-sheet.png`:** frame checks, for you only
 
-**Follow-up requests** ("export as GIF", "add X to the images", "change this wording"): open the existing `spec.json`, change only what was asked with small Edit calls, then rebuild. Never rewrite the SVGs or start the spec over. If the folder is gone (a new session), rebuild the spec from the conversation, then continue.
+**Follow-up requests** ("export as GIF", "add X to the images", "change this wording"): open the existing `spec.json`, change only what was asked with small edits, then rebuild. Never rewrite the SVGs or start the spec over. If the folder is gone (a new session), rebuild the spec from the conversation, then continue.
 
 ## Process
 
 1. **Reuse or research.** If `.infographic/<slug>/spec.json` exists, read it, including its `sources`, and only research what's new.
-   - For a new topic, research before planning. If a URL is given, fetch it with WebFetch; for a GitHub repo, read the README for the skills, commands, workflow and principles.
-   - If a fetch is blocked, use WebSearch to find the official announcement or a deep-dive article, and tell the user the images are based on that source.
-   - For a named product or anything current, run WebSearch first. Stable textbook concepts can come from knowledge.
+   - For a new topic, research before planning. If a URL is given, fetch the page; for a GitHub repo, read the README for the skills, commands, workflow and principles.
+   - If a fetch is blocked, search the web for the official announcement or a deep-dive article, and tell the user the images are based on that source.
+   - For a named product or anything current, search the web first. Stable textbook concepts can come from knowledge.
    - When the user says something is missing, fetch that item's own page (for example the skill's SKILL.md) to place it correctly.
 2. **Plan.** Image 1 (stack) answers "what is it, and how does it fit together?": 5 or 6 layers, two side panels and a strip of 5–6 one-word takeaways.
    - Image 2 answers "what are the key ideas?" Use `cards` for 4 strategies, models, levers or principles. Use `workflow` when the topic is a pipeline of commands that call helper skills or tools.
    - When animating, plan the play order: what each block steps through, and whether a side panel plays before the last layer.
-3. **Write `spec.json`** in the working folder with the Write tool. Follow `references/spec-reference.md` and keep within its text limits. Record the URLs you used in `sources`.
+3. **Write `spec.json`** in the working folder. Follow `references/spec-reference.md` and keep within its text limits. Record the URLs you used in `sources`.
 4. **Build.** Run `python3 $SKILL/scripts/build_infographic.py .infographic/<slug>/spec.json`. It prints each file's layout, mode, loop length and size. Validate the XML with `python3 -c "import xml.dom.minidom,sys;xml.dom.minidom.parse(sys.argv[1])" <file>`.
 5. **Check.** Render a frame sheet with `python3 $SKILL/scripts/export_svg_video.py <svg> .infographic/<slug>/<slug>-N --sheet 0.5,2,4,6,8,10`, picking times across the loop. For a static image, use one time such as `--sheet 0`. Read the sheet.
    - Confirm that nothing overflows its box and nothing overlaps.
    - For animated images, also confirm the blocks play in the planned order.
    - If text is too long, shorten it in the spec and rebuild.
-6. **Deliver.** Send the built `.svg` files with SendUserFile (`display: render`). Don't paste SVG into the inline visualizer, because that writes the whole file a second time. Use the visualizer only when SendUserFile isn't available, and then paste the built file's contents exactly. If neither is available (as in the Claude Code CLI), give each file's path.
+6. **Deliver.** If your host has a tool that sends a file to the user and renders it, send the built `.svg` files with it. Don't paste SVG into an inline visualizer, because that writes the whole file a second time. Use a visualizer only when no such tool is available, and then paste the built file's contents exactly. If neither is available (as in a terminal CLI), give each file's path.
    - If `export` is set, run the export (see Video export) and send the `.gif` and/or `.mp4`. Refer to each file by its name.
 7. **Close briefly:**
    - the core idea in one or two sentences, citing sources
