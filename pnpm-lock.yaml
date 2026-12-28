@@ -147,6 +147,8 @@ importers:
 
   plugins/devrel: {}
 
+  plugins/explainers: {}
+
   plugins/git-flow: {}
 
   plugins/mattpocock-extras: {}
