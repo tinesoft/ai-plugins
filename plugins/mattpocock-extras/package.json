@@ -1,6 +1,9 @@
 {
   "name": "mattpocock-extras",
   "version": "0.1.0",
+  "hosts": [
+    "claude"
+  ],
   "private": true,
   "type": "module"
 }

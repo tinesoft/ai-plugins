@@ -1,6 +1,11 @@
 {
   "name": "git-flow",
   "version": "0.1.0",
+  "hosts": [
+    "claude",
+    "copilot",
+    "codex"
+  ],
   "private": true,
   "type": "module"
 }
