@@ -1,0 +1,23 @@
+{
+  "name": "tinesoft-plugins",
+  "interface": {
+    "displayName": "tinesoft plugins"
+  },
+  "plugins": [
+    {
+      "name": "git-flow",
+      "source": "./plugins/git-flow",
+      "category": "productivity"
+    },
+    {
+      "name": "devrel",
+      "source": "./plugins/devrel",
+      "category": "productivity"
+    },
+    {
+      "name": "explainers",
+      "source": "./plugins/explainers",
+      "category": "productivity"
+    }
+  ]
+}

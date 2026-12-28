@@ -1,0 +1,31 @@
+{
+  "name": "tinesoft-plugins",
+  "owner": {
+    "name": "tinesoft",
+    "url": "https://github.com/tinesoft"
+  },
+  "description": "Claude Code plugins by tinesoft: git workflow, context tooling, mattpocock-skills extras, project announcements and concept explainers",
+  "plugins": [
+    {
+      "name": "git-flow",
+      "source": "./plugins/git-flow",
+      "description": "Land GitHub PRs by rebase, keep history linear, and get worktrees with dependencies installed.",
+      "category": "productivity",
+      "tags": ["git", "github", "worktrees"]
+    },
+    {
+      "name": "devrel",
+      "source": "./plugins/devrel",
+      "description": "Announce your projects: draft a LinkedIn post or an X thread for a release in the style of a post you like, with every claim checked against the repo.",
+      "category": "productivity",
+      "tags": ["devrel", "linkedin", "x", "announcement"]
+    },
+    {
+      "name": "explainers",
+      "source": "./plugins/explainers",
+      "description": "Explain a concept, tool or GitHub repo as layered infographic SVGs, optionally animated, with MP4 or GIF export.",
+      "category": "productivity",
+      "tags": ["infographic", "svg", "explainer", "animation"]
+    }
+  ]
+}
