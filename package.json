@@ -28,7 +28,8 @@
     "mx:install": "nx install mattpocock-extras",
     "dr:install": "nx install devrel",
     "ex:install": "nx install explainers",
-    "plugins:install": "node tools/install-plugins.mjs"
+    "plugins:install": "node tools/install-plugins.mjs",
+    "plugins:uninstall": "claude plugin marketplace remove tinesoft-plugins"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
